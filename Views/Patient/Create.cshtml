@@ -1,0 +1,46 @@
+﻿@model VaccineManagement.Models.PatientViewModel
+@{
+    ViewData["Title"] = "Add New Patient";
+}
+
+<h2>Add New Patient</h2>
+
+@if (TempData["Error"] is string err && !string.IsNullOrWhiteSpace(err))
+{
+    <div class="alert alert-danger" role="alert">@err</div>
+}
+@if (TempData["Success"] is string ok && !string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success" role="alert">@ok</div>
+}
+
+<form asp-controller="Patient" asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="VaccineId">Vaccine</label>
+        <select asp-for="VaccineId" class="form-control" asp-items="Model.Vaccines">
+            <option value="">-- Select a vaccine --</option>
+        </select>
+        <span asp-validation-for="VaccineId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+
+
+

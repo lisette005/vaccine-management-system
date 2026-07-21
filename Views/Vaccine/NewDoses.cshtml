@@ -1,0 +1,21 @@
+﻿@model VaccineManagement.Models.NewDosesViewModel
+
+@{
+    ViewData["Title"] = "Add New Doses";
+}
+
+<h2>Add New Doses</h2>
+
+<form asp-action="NewDoses" method="post">
+    <div class="form-group">
+        <label for="VaccineId">Vaccine</label>
+        <select asp-for="VaccineId" class="form-control" asp-items="ViewBag.VaccineList"></select>
+    </div>
+    <div class="form-group">
+        <label for="NewDosesReceived">New Doses Received</label>
+        <input type="number" class="form-control" id="NewDosesReceived" asp-for="NewDosesReceived" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
+
+

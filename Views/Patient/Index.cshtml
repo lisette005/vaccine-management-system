@@ -1,0 +1,78 @@
+﻿@model IEnumerable<VaccineManagement.Models.Patient>
+
+@{
+    ViewData["Title"] = "Patient Management";
+}
+
+<h2>Patient Management</h2>
+@if (TempData["Success"] is string ok && !string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success" role="alert">@ok</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">New Patient</a>
+</p>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Vaccine</th>
+            <th>1st Dose</th>
+            <th>2nd Dose</th>
+            <th class="text-end"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            @foreach (var patient in Model)
+            {
+                <tr>
+                    <td>@patient.Id</td>
+                    <td>@patient.Name</td>
+                    <td>@(patient.Vaccine != null ? patient.Vaccine.Name : "N/A")</td>
+                    <td>@patient.FirstDose.ToShortDateString()</td>
+                    <td>
+                        @if (patient.SecondDose.HasValue)
+                        {
+                            <span>@patient.SecondDose.Value.ToShortDateString()</span>
+                        }
+                        else if (patient.Vaccine != null && patient.Vaccine.DosesRequired > 1 && patient.Vaccine.TotalDosesLeft > 0)
+                        {
+                            <span class="text-warning">Pending</span>
+                        }
+                        else
+                        {
+                            <span>Out of Stock</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@patient.Id" class="btn btn-outline-secondary btn-sm">Edit</a>
+                        <form asp-action="Delete" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this patient?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@patient.Id" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6">No patients found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
+
+

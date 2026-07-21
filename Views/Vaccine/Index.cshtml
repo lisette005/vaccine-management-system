@@ -1,0 +1,33 @@
+﻿@model IEnumerable<VaccineManagement.Models.Vaccine>
+
+<h2>Vaccine Management</h2>
+
+<a href="/Vaccine/New" class="btn btn-primary">New Vaccine</a>
+<a href="/Vaccine/NewDoses" class="btn btn-primary">New Doses</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Doses Required</th>
+            <th>Days Between Doses</th>
+            <th>Total Doses Received</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vaccine in Model)
+        {
+            <tr>
+                <td>@vaccine.Name</td>
+                <td>@vaccine.DosesRequired</td>
+                <td>@vaccine.DaysBetweenDoses</td>
+                <td>@vaccine.TotalDosesReceived</td>
+                <td>
+                    <a href="/Vaccine/Edit/@vaccine.Id" class="btn btn-secondary">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
